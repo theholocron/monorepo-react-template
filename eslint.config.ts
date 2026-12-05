@@ -1,30 +1,18 @@
-import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { library } from "@theholocron/eslint-config/bundles/library";
 import type { Linter } from "eslint";
 import globals from "globals";
 
-const config: Linter.Config[] = [
+const config = [
 	...library(),
-	{
-		languageOptions: {
-			parserOptions: {
-				tsconfigRootDir: dirname(fileURLToPath(import.meta.url)),
-			},
-		},
-	},
+	{ languageOptions: { parserOptions: { tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)) } } },
 	{
 		files: ["**/*.cjs"],
-		languageOptions: {
-			sourceType: "commonjs",
-			globals: globals.commonjs,
-		},
-		rules: {
-			"n/no-unpublished-require": "off",
-		},
+		languageOptions: { sourceType: "commonjs", globals: globals.commonjs },
+		rules: { "n/no-unpublished-require": "off" },
 	},
 	{ ignores: ["docs/**", "packages/**", "**/dist/**", "**/coverage/**"] },
-];
+] satisfies Linter.Config[];
 
 export default config;

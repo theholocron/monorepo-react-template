@@ -2,7 +2,7 @@
   "name": "@theholocron/monorepo-react-template",
   "version": "1.5.2",
   "private": true,
-  "description": "A modern React component library template for monorepos with pre-configured tools, best practices, and CI/CD setup for rapid project development.",
+  "description": "<description>",
   "keywords": [
     "monorepo",
     "pnpm",
@@ -13,16 +13,10 @@
   ],
   "homepage": "https://docs.theholocron.dev/monorepo-react-template/",
   "bugs": "https://github.com/theholocron/monorepo-react-template/issues",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/theholocron/monorepo-react-template.git"
-  },
+  "repository": "theholocron/monorepo-react-template",
   "license": "MIT",
   "author": "Newton Koumantzelis",
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "audit": "knip",
     "build": "turbo run build",
@@ -39,10 +33,11 @@
     "test:storybook": "turbo run test:storybook",
     "typecheck": "turbo run typecheck"
   },
+  "prettier": "@theholocron/prettier-config",
   "devDependencies": {
+    "@astrojs/react": "catalog:",
     "@astrojs/starlight": "catalog:",
     "@commitlint/cli": "catalog:",
-    "@commitlint/config-conventional": "catalog:",
     "@eslint/js": "catalog:",
     "@semantic-release/changelog": "catalog:",
     "@semantic-release/exec": "catalog:",
@@ -53,18 +48,17 @@
     "@theholocron/commitlint-config": "catalog:configs",
     "@theholocron/docs-theme": "catalog:",
     "@theholocron/eslint-config": "catalog:configs",
-    "@theholocron/holocron-config": "catalog:configs",
+    "@theholocron/holocron-plugin-cloudflare": "catalog:holocron",
+    "@theholocron/holocron-plugin-codecov": "catalog:holocron",
+    "@theholocron/holocron-plugin-fern": "catalog:holocron",
     "@theholocron/holocron-plugin-github": "catalog:holocron",
     "@theholocron/lighthouse-config": "catalog:configs",
     "@theholocron/lint-staged-config": "catalog:configs",
     "@theholocron/prettier-config": "catalog:configs",
     "@theholocron/semantic-release-config": "catalog:configs",
-    "@theholocron/skills": "^1.3.3",
+    "@theholocron/skills": "catalog:",
     "@theholocron/tsconfig": "catalog:configs",
-    "@theholocron/tsdown-config": "catalog:configs",
-    "@theholocron/vitest-config": "catalog:configs",
-    "@vitest/coverage-v8": "catalog:",
-    "alex": "^11.0.1",
+    "@types/node": "catalog:",
     "astro": "catalog:",
     "conventional-changelog-conventionalcommits": "catalog:",
     "cypress": "catalog:",
@@ -75,27 +69,18 @@
     "husky": "catalog:",
     "knip": "catalog:",
     "lint-staged": "catalog:",
-    "playwright": "catalog:",
     "prettier": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "semantic-release": "catalog:",
     "sort-package-json": "catalog:",
-    "turbo": "^2.10.10",
+    "turbo": "catalog:",
     "typescript": "catalog:",
-    "typescript-eslint": "catalog:",
-    "vitest": "catalog:"
+    "typescript-eslint": "catalog:"
   },
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=22.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "pnpm": {
-    "overrides": {
-      "@commitlint/config-conventional>conventional-changelog-conventionalcommits": "7",
-      "conventional-changelog-conventionalcommits": "9.3.1"
-    }
   },
   "releases": "https://github.com/theholocron/monorepo-react-template/releases",
   "wiki": "https://github.com/theholocron/monorepo-react-template/wiki"

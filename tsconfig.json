@@ -1,5 +1,5 @@
 {
-  "display": "Mono Repo React Template",
+  "display": "Monorepo React Template",
   "extends": "@theholocron/tsconfig/node-lts",
   "compilerOptions": {
     "outDir": "dist"
